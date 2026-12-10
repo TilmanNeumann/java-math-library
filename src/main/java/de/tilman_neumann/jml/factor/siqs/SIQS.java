@@ -42,13 +42,17 @@ import de.tilman_neumann.jml.factor.siqs.poly.PolyReport;
 import de.tilman_neumann.jml.factor.siqs.poly.SIQSPolyGenerator;
 import de.tilman_neumann.jml.factor.siqs.powers.PowerFinder;
 import de.tilman_neumann.jml.factor.siqs.sieve.Sieve;
+import de.tilman_neumann.jml.factor.siqs.sieve.SieveNotResolvingAnyFactors;
 import de.tilman_neumann.jml.factor.siqs.sieve.SmoothCandidate;
 import de.tilman_neumann.jml.factor.siqs.sieve.SieveParams;
 import de.tilman_neumann.jml.factor.siqs.sieve.SieveParamsFactory02;
 import de.tilman_neumann.jml.factor.siqs.sieve.SieveReport;
+import de.tilman_neumann.jml.factor.siqs.sieve.SieveResolvingSmallFactors;
 import de.tilman_neumann.jml.factor.siqs.sieve.SieveResult;
 import de.tilman_neumann.jml.factor.siqs.tdiv.TDivReport;
 import de.tilman_neumann.jml.factor.siqs.tdiv.TDiv_QS;
+import de.tilman_neumann.jml.factor.siqs.tdiv.TDiv_QS_OmittingSmallFactors;
+import de.tilman_neumann.jml.factor.siqs.tdiv.TDiv_QS_ResolvingAllFactors;
 import de.tilman_neumann.jml.powers.PurePowerTest;
 import de.tilman_neumann.util.TimeUtil;
 import de.tilman_neumann.util.Timer;
@@ -92,7 +96,8 @@ public class SIQS extends FactorAlgorithm {
 	private long powerTestDuration, initNDuration;
 	
 	/**
-	 * Standard constructor.
+	 * Factory method for a SIQS implementation that resolves prime factors of smooth candidates solely in the TDiv_QS subclass.
+	 * 
 	 * @param Cmult multiplier for prime base size
 	 * @param Mmult multiplier for sieve array size
 	 * @param wantedQCount the wanted number of q whose product gives the a-parameter
@@ -103,7 +108,37 @@ public class SIQS extends FactorAlgorithm {
 	 * @param extraCongruences the number of surplus congruences we collect to have a greater chance that the equation system solves.
 	 * @param matrixSolver matrix solver for the smooth congruence equation system
 	 */
-	public SIQS(
+	public static SIQS having(
+			float Cmult, float Mmult, Integer wantedQCount, PowerFinder powerFinder, SIQSPolyGenerator polyGenerator,
+			SieveNotResolvingAnyFactors sieve, TDiv_QS_ResolvingAllFactors auxFactorizer,
+			int extraCongruences, MatrixSolver matrixSolver) {
+		
+		return new SIQS(Cmult, Mmult, wantedQCount, powerFinder, polyGenerator, sieve, auxFactorizer, extraCongruences, matrixSolver);
+	}
+	
+	/**
+	 * Factory method for a SIQS implementation that resolves prime factors of small factors of smooth candidates using trial division in the sieve class;
+	 * the prime factors of larger factors of smooth candidates are identified in the TDiv_QS subclass.
+	 *  
+	 * @param Cmult multiplier for prime base size
+	 * @param Mmult multiplier for sieve array size
+	 * @param wantedQCount the wanted number of q whose product gives the a-parameter
+	 * @param powerFinder algorithm to add powers to the primes used for sieving
+	 * @param polyGenerator
+	 * @param sieve the sieve algorithm
+	 * @param auxFactorizer
+	 * @param extraCongruences the number of surplus congruences we collect to have a greater chance that the equation system solves.
+	 * @param matrixSolver matrix solver for the smooth congruence equation system
+	 */
+	public static SIQS having(
+			float Cmult, float Mmult, Integer wantedQCount, PowerFinder powerFinder, SIQSPolyGenerator polyGenerator,
+			SieveResolvingSmallFactors sieve, TDiv_QS_OmittingSmallFactors auxFactorizer,
+			int extraCongruences, MatrixSolver matrixSolver) {
+		
+		return new SIQS(Cmult, Mmult, wantedQCount, powerFinder, polyGenerator, sieve, auxFactorizer, extraCongruences, matrixSolver);
+	}
+
+	private SIQS(
 			float Cmult, float Mmult, Integer wantedQCount, PowerFinder powerFinder, SIQSPolyGenerator polyGenerator, Sieve sieve, 
 			TDiv_QS auxFactorizer, int extraCongruences, MatrixSolver matrixSolver) {
 		

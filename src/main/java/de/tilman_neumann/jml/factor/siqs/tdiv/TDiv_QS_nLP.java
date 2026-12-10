@@ -52,7 +52,7 @@ import de.tilman_neumann.util.Timer;
  * 
  * @author Tilman Neumann
  */
-public class TDiv_QS_nLP implements TDiv_QS {
+public class TDiv_QS_nLP implements TDiv_QS_OmittingSmallFactors {
 	private static final Logger LOG = LogManager.getLogger(TDiv_QS_nLP.class);
 	private static final boolean DEBUG = false;
 

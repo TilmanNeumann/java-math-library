@@ -40,15 +40,15 @@ import de.tilman_neumann.jml.factor.siqs.poly.PolyReport;
 import de.tilman_neumann.jml.factor.siqs.poly.SIQSPolyGenerator;
 import de.tilman_neumann.jml.factor.siqs.powers.PowerFinder;
 import de.tilman_neumann.jml.factor.siqs.powers.PowerOfSmallPrimesFinder;
-import de.tilman_neumann.jml.factor.siqs.sieve.Sieve;
 import de.tilman_neumann.jml.factor.siqs.sieve.Sieve03g;
 import de.tilman_neumann.jml.factor.siqs.sieve.Sieve03gU;
+import de.tilman_neumann.jml.factor.siqs.sieve.SieveNotResolvingAnyFactors;
 import de.tilman_neumann.jml.factor.siqs.sieve.SieveParams;
 import de.tilman_neumann.jml.factor.siqs.sieve.SieveParamsFactory01;
 import de.tilman_neumann.jml.factor.siqs.sieve.SieveReport;
 import de.tilman_neumann.jml.factor.siqs.sieve.SieveResult;
 import de.tilman_neumann.jml.factor.siqs.tdiv.TDivReport;
-import de.tilman_neumann.jml.factor.siqs.tdiv.TDiv_QS;
+import de.tilman_neumann.jml.factor.siqs.tdiv.TDiv_QS_ResolvingAllFactors;
 import de.tilman_neumann.jml.factor.siqs.tdiv.TDiv_QS_Small;
 import de.tilman_neumann.jml.powers.PurePowerTest;
 import de.tilman_neumann.util.TimeUtil;
@@ -89,10 +89,10 @@ public class SIQSSmall extends FactorAlgorithm {
 
 	// sieve
 	private float Mmult;
-	private Sieve sieve;
+	private SieveNotResolvingAnyFactors sieve;
 	
 	// trial division engine
-	private TDiv_QS auxFactorizer;
+	private TDiv_QS_ResolvingAllFactors auxFactorizer;
 	// collects the congruences we find
 	private CongruenceCollector congruenceCollector;
 	/** The solver used for smooth congruence equation systems. */

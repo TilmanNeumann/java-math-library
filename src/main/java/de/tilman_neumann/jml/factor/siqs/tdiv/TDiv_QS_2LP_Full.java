@@ -52,7 +52,7 @@ import de.tilman_neumann.util.Timer;
  * 
  * @author Tilman Neumann
  */
-public class TDiv_QS_2LP_Full implements TDiv_QS {
+public class TDiv_QS_2LP_Full implements TDiv_QS_ResolvingAllFactors {
 	private static final Logger LOG = LogManager.getLogger(TDiv_QS_2LP_Full.class);
 	private static final boolean DEBUG = false;
 
