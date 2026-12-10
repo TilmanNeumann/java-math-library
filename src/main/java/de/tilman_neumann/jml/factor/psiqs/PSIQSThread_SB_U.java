@@ -1,6 +1,6 @@
 /*
  * java-math-library is a Java library focused on number theory, but not necessarily limited to it. It is based on the PSIQS 4.0 factoring project.
- * Copyright (C) 2018 Tilman Neumann - tilman.neumann@web.de
+ * Copyright (C) 2018-2026 Tilman Neumann - tilman.neumann@web.de
  *
  * This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 3 of the License, or (at your option) any later version.
@@ -24,7 +24,7 @@ import de.tilman_neumann.jml.factor.siqs.sieve.SingleBlockSieveU;
 import de.tilman_neumann.jml.factor.siqs.tdiv.TDiv_QS_2LP;
 
 /**
- * A polynomial generation/sieve/trial division thread using the fastest sieve depending on sun.misc.Unsafe.
+ * A polynomial generation/sieve/trial division thread using an experimental single-block sieve that depends on on sun.misc.Unsafe.
  * @author Tilman Neumann
  */
 public class PSIQSThread_SB_U extends PSIQSThreadBase {
