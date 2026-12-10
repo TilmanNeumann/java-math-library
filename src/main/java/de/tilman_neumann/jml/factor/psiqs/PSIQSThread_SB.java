@@ -24,7 +24,7 @@ import de.tilman_neumann.jml.factor.siqs.sieve.SingleBlockSieve;
 import de.tilman_neumann.jml.factor.siqs.tdiv.TDiv_QS_2LP;
 
 /**
- * A polynomial generation/sieve/trial division thread using an experimental single-block.
+ * A polynomial generation/sieve/trial division thread using an experimental single-block sieve.
  * @author Tilman Neumann
  */
 public class PSIQSThread_SB extends PSIQSThreadBase {
